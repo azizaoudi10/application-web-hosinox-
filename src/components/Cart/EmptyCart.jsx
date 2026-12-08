@@ -1,5 +1,5 @@
 import React from 'react'
-import { Link } from 'react-router-dom/cjs/react-router-dom'
+import { Link } from 'react-router-dom'
 import { ButtonContainer } from '../Button'
 
 export default function EmptyCart() {
@@ -10,11 +10,7 @@ export default function EmptyCart() {
                     <h1>Your cart is currently empty</h1>
                 </div>
                 <div className="col-10 mx-auto  text-center">
-                    <Link to="/">
-                        <ButtonContainer>
-                            back to shopping
-                        </ButtonContainer>
-                    </Link>
+                    <ButtonContainer as={Link} to="/">back to shopping</ButtonContainer>
                 </div>
             </div>
         </div>

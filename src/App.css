@@ -1,7 +1,3 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 :root {
  --mainBlue:#2a2a72;
  --lightBlue:#009ffd;
@@ -28,7 +24,7 @@
   height: 100vh;
 }
 .h-fit{
-  height: fit-content;
+  min-height: 100vh;
 }
 .hover:hover{
   color: #009ffd;
@@ -91,6 +87,8 @@ body{
 }
 .cart-icon{
   cursor:pointer;
+  background:none;
+  border:0;
   font-size:1.2rem;
   color:var(--mainYellow);
 }

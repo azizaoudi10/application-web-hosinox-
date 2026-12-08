@@ -1,21 +1,24 @@
-import React, { Component } from 'react'
+import React from 'react'
 import {ProductConsumer} from '../context';
-import {Link} from 'react-router-dom';
+import {Link, useParams} from 'react-router-dom';
+import Default from './Default';
 import {ButtonContainer} from './Button';
 import { ThemeConsumer } from './context/ThemeContexts';
 
-export default class Details extends Component {
-    render() {
+export default function Details() {
+        const params = useParams();
         return (
             <ThemeConsumer>
             {({ theme }) => (
             <ProductConsumer>
                 {value=>{
-                   const {id, company, img, info, price, title, inCart} = value.detailProduct; 
+                   const product = value.products.find(p => p.id === Number(params.id));
+                   if (!product) return <Default />;
+                   const {id, company, img, info, price, title, inCart} = product;
                    return(
                        <div className={theme ? "container py-5 bg-slate-900" : "container py-5 "}>
                            {/*title*/}
-                            <div className="row>">
+                            <div className="row">
                                 <div className={theme? "col-10 mx-auto text-center text-slanted text-primary my-5" : "col-10 mx-auto text-center text-slanted text-blue my-5"}>
                                     <h1>{title}</h1>
                                 </div>
@@ -24,7 +27,7 @@ export default class Details extends Component {
                             {/*product info*/}
                             <div className="row">
                                 <div className="col-10 mx-auto col-md-6 my-3 text-capitalize">
-                                    <img src={img} className="img-fluid" alt="product" />
+                                    <img src={img} className="img-fluid" alt={title} />
                                 </div>
                             {/*product text*/}
                                 <div className={theme ? "col-10 mx-auto col-md-6 my-3 text-capitalize text-light" : "col-10 mx-auto col-md-6 my-3 text-capitalize"}>
@@ -45,12 +48,8 @@ export default class Details extends Component {
                                     </p>
                                     {/*buttons*/}
                                     <div>
-                                       <Link to="/">
-                                           <ButtonContainer>
-                                               back to products
-                                           </ButtonContainer>
-                                        </Link>
-                                            <ButtonContainer cart disabled={inCart ? true : false}
+                                       <ButtonContainer as={Link} to="/">back to products</ButtonContainer>
+                                            <ButtonContainer $cart disabled={inCart ? true : false}
                                                 onClick={() => {
                                                     value.addToCart(id);
                                                     value.openModal(id);
@@ -69,5 +68,4 @@ export default class Details extends Component {
              )}
              </ThemeConsumer>
         )
-    }
 }
