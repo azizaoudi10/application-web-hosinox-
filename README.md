@@ -42,3 +42,11 @@ Aucune variable d'environnement n'est nécessaire. À l'hébergement, toutes les
 ## Technologies
 
 React 19, React Router 7, styled-components, Bootstrap 4 et Vite.
+
+## Crédits
+
+Projet dérivé du tutoriel [react-phone-e-commerce-project](https://github.com/john-smilga/react-phone-e-commerce-project) de John Smilga.
+
+## Licence
+
+Les modifications apportées dans ce dépôt sont sous licence MIT. Le code d'origine a été publié sans fichier de licence : il reste la propriété de son auteur. Voir `LICENSE`.
